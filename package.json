@@ -5,7 +5,8 @@
   "scripts": {
     "test": "karma start",
     "test:watch": "karma start --no-single-run --auto-watch",
-    "build": "webpack"
+    "build": "webpack",
+    "dev": "live-server --open=preview.html --port=3000"
   },
   "dependencies": {
     "@babel/core": "^7.21.3",
@@ -20,6 +21,7 @@
     "karma-chrome-launcher": "^3.1.1",
     "karma-jasmine": "^5.1.0",
     "karma-junit-reporter": "^2.0.1",
-    "karma-webpack": "^5.0.0"
+    "karma-webpack": "^5.0.0",
+    "live-server": "^1.2.2"
   }
 }

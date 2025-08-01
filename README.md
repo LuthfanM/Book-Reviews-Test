@@ -1,58 +1,62 @@
-# JavaScript Book Reviews
+# 📚 Book Reviews Renderer
 
-## Introduction
+This is a simple JavaScript application that parses JSON data about books and reviews, then displays the reviews associated with each book in the browser.
 
-This is a simple application that parses JSON data about books and reviews, then displays the reviews associated with each book.
+---
 
-## Problem Statement
+## 📝 Problem Statement
 
-You have been given the task to implement two functions in the `src/app/app.js` file.
+Your task is to implement two functions in the [`src/app/app.js`](src/app/app.js) file:
 
-### `parseBooksData` function
+---
 
-- The `parseBooksData(books, reviews)` function should that create an array of `BookWithReviews` objects, by parsing the two arrays passed in (`books` and `reviews`).
-- Sample JSON data for books and reviews are in the `app/dataset/books.json` and `app/dataset/reviews.json` files.
-- The `BookWithReviews` class is defined in the `app/model.js` file; a `BookWithReviews` object should contain the `id`, `title` and all reviews matched by `bookId` attribute from `reviews` array.
+### 1. `parseBooksData(books, reviews)`
 
-### `displayBooksWithReviews` function
+- **Purpose:**  
+  Parses two input arrays (`books` and `reviews`) and returns an array of `BookWithReviews` objects.
 
-The `displayBooksWithReviews(parentNode, booksWithReviews)` function should append DOM nodes to the passed `parentNode`, to render the book review information stored in the passed array, which contains a collection of `BookWithReviews` objects.
+- **Details:**
+  - `books` contains objects with `id` and `title`
+  - `reviews` contains objects with `bookId`, `author`, and `content`
+  - Each `BookWithReviews` object should contain:
+    - `id` (from book)
+    - `title` (from book)
+    - `reviews` (filtered reviews matched by `bookId`)
 
-For the sample book and review data in the `app/dataset` folder, the following DOM tree should be created under the `parentNode`:
+- **Class Reference:**  
+  `BookWithReviews` is defined in [`src/app/model.js`](src/app/model.js)
+
+- **Data Files:**  
+  Sample data is provided in:
+  - [`src/app/dataset/books.json`](src/app/dataset/books.json)
+  - [`src/app/dataset/reviews.json`](src/app/dataset/reviews.json)
+
+---
+
+### 2. `displayBooksWithReviews(parentNode, booksWithReviews)`
+
+- **Purpose:**  
+  Dynamically renders the parsed book review data into a given `parentNode` in the DOM.
+
+- **Details:**  
+  The output DOM structure should look like:
 
 ```html
-  <ol>
-    <li>
-      <span>Some book title</span>
-      <ul>
-        <li>Great book! by John</li>
-        <li>Worth reading. by Alice</li>
-      </ul>
-    </li>
-    <li>
-      <span>Another book title</span>
-      <ul>
-        <li>Waste of time :( by Joe</li>
-      </ul>
-    </li>
-    <li>
-      <span>Best book title ever</span>
-    </li>
-  </ol>
-```
-
-### IMPORTANT
-
-You're not expected to modify any of the existing files, other than `src/app/app.js`; you can add new files if it helps you.
-
-
-## Setup
-
-Follow these steps if you are using zip/git mode (i.e. not available inside Devskiller in-browser IDE):
-
-1. `npm install` – install dependencies
-2. `npm test` – run all tests (this will be used to evaluate your solutions)
-3. `npm run test:watch` – run all tests in _watch mode_ (alternative to `npm test` which you might find more convenient to use locally)
-4. `nvm install` - (optional) set up the expected _major_ version of Node.js locally ([`nvm`](https://github.com/nvm-sh/nvm) required; Node.js version defined in `.nvmrc` file)
-
-**Good Luck!**
+<ol>
+  <li>
+    <span>Some book title</span>
+    <ul>
+      <li>Great book! by John</li>
+      <li>Worth reading. by Alice</li>
+    </ul>
+  </li>
+  <li>
+    <span>Another book title</span>
+    <ul>
+      <li>Waste of time :( by Joe</li>
+    </ul>
+  </li>
+  <li>
+    <span>Best book title ever</span>
+  </li>
+</ol>

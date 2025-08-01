@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Book Reviews Preview</title>
+  </head>
+  <body>
+    <h1>Books with Reviews</h1>
+    <div id="app">mana</div>
+
+    <script type="module">
+      import {
+        parseBooksData,
+        displayBooksWithReviews,
+      } from "./src/app/app.js";
+      import { BookWithReviews } from "./src/app/model.js"; // ✅ Note the ".js"
+
+      async function loadAndRender() {
+        const booksRes = await fetch("./src/app/dataset/books.json");
+        const reviewsRes = await fetch("./src/app/dataset/reviews.json");
+
+        const books = await booksRes.json();
+        const reviews = await reviewsRes.json();
+
+        const booksWithReviews = parseBooksData(books, reviews);
+        displayBooksWithReviews(
+          document.getElementById("app"),
+          booksWithReviews
+        );
+      }
+
+      loadAndRender().catch(console.error);
+    </script>
+  </body>
+</html>
